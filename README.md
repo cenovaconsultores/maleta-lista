@@ -1,4 +1,4 @@
-# Maleta Lista — Beta 0.1
+# Maleta Lista — Beta 0.7.3
 Migración del prototipo V2.0.1 (Site original intacto, commit 11959df514570b3ed03421ec28648cd0943a9430). Se mantienen render WebGL, stickers, escenarios, efectos de audio y animaciones originales. Los ejemplos son exclusivamente ficticios y locales.
 
 ## Despliegue Cloudflare Workers (Free)
@@ -20,3 +20,6 @@ Migración del prototipo V2.0.1 (Site original intacto, commit 11959df514570b3ed
 `node --test tests/worker.test.mjs` y `node tests/texture.test.cjs`.
 `tests/database.sql` se ejecuta en SQL Editor como admin en transacción con rollback; prueba RLS, permisos, apertura por zonas horarias, envío y lectura prematura, cierre y aislamiento.
 Prueba E2E final (requiere despliegue): crear maleta, copiar enlace público, abrirlo en incógnito/dispositivo B, enviar regalo, volver a dispositivo A, actualizar, confirmar sellado y que recuperación por código funciona. Nunca cambiar el reloj ni los datos de maletas reales; usar la prueba SQL para verificar la frontera de Año Nuevo.
+
+## Beta 0.7.3
+Interfaz ES/EN, regalos coherentes, exportación de recuerdos con fondo desenfocado a resolución completa, menú de compartir imagen y copiar enlace. La migración de nuevos tipos conserva las postales antiguas y no modifica las políticas RLS.

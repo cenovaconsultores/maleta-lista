@@ -315,3 +315,54 @@ body{background:radial-gradient(ellipse at 8% 29%,#d5f0faad 0,transparent 42%),r
 .social-share .outline{padding:10px 4px;min-height:46px;font-size:13px;border:0;color:#293746}
 .social-whatsapp{background:#d4edda}.social-facebook{background:var(--sky)}.social-instagram{background:var(--pink)}
 @media(max-width:690px){body{background-attachment:scroll}.festive-home{padding-top:25px}.header .outline.small{padding:8px 12px}.share-image{max-height:38vh}.social-share .outline{font-size:12px}}
+
+/* Beta 0.7: lighter gift flow and a single native sharing action. */
+.language-toggle{border:1px solid #b9ccd7;border-radius:12px;padding:8px 10px;background:#fff9;color:#354f5e;font:700 12px var(--body);white-space:nowrap;cursor:pointer}
+.language-toggle[hidden]{display:none}
+.immersive-stage .stage-top>.stage-spacer{padding:0;background:none;backdrop-filter:none;flex:1}
+.immersive-stage .stage-top>.case-count{margin-left:auto}
+.gift-chip{display:inline-flex;align-items:center;gap:10px;align-self:start;background:color-mix(in srgb,var(--gift-color) 48%,white);border:1px solid #aeb5aa;border-radius:12px;padding:8px 13px;max-width:100%;font-size:15px}
+.gift-chip span{font-size:23px}
+.memory-content{position:relative;isolation:isolate;overflow:hidden;padding:5px 0 0}
+.memory-background{position:absolute;z-index:-2;left:50%;top:48%;transform:translate(-50%,-50%);width:110%;max-height:100%;object-fit:contain;filter:blur(9px);opacity:.25;pointer-events:none}
+.memory-content:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#fafaff70,#fff8ed70);z-index:-1;pointer-events:none;border-radius:20px}
+.memory-heading{display:flex;align-items:center;gap:13px;padding-right:30px;margin-bottom:20px}
+.memory-heading h2{margin:0;line-height:1.15;font-size:clamp(24px,5vw,34px)}
+.memory-heading h2 span{font-size:.83em}
+.memory-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:13px;background:var(--gift-color);border:1px solid #a9aa9a;overflow:hidden}
+.memory-icon canvas{width:42px;height:42px}
+.memory-message{margin:0 0 16px;padding:18px 21px;border-radius:16px;background:#fffffff0;border:1px solid #e1ded7;color:#283e4a;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:18px;font-weight:450}
+.memory-sender{color:#465764;font-size:16px;margin:0 0 20px;overflow-wrap:anywhere}
+.share-privacy{margin-top:18px;text-align:center}
+.share-card-actions{margin:18px 0 0}
+@media(max-width:480px){.header nav{gap:5px}.language-toggle{font-size:11px;padding:7px 8px}.header .outline.small{padding:8px 10px}.memory-message{padding:15px;font-size:17px}.memory-heading{gap:10px}.memory-icon{width:44px;height:44px;flex-basis:44px}.memory-icon canvas{width:36px;height:36px}}
+
+/* Beta 0.7.1 — a real open-suitcase backdrop and compact memory. */
+.memory-modal .shade{overflow:hidden;background:#233a4380;backdrop-filter:blur(7px)}
+.memory-scene{position:absolute;inset:-15px;background-image:url("scenes.webp");background-size:200% 300%;background-repeat:no-repeat;filter:blur(9px);pointer-events:none;display:grid;place-items:center}
+.memory-scene:after{content:"";position:absolute;inset:0;background:#213f4770}
+.memory-scene img{width:min(1080px,124vw);height:min(940px,90vh);object-fit:contain;transform:translateY(-6%)}
+.memory-scene.scene-playa{background-position:0% 0%}.memory-scene.scene-aeropuerto{background-position:100% 0%}.memory-scene.scene-ciudad{background-position:0% 50%}.memory-scene.scene-tren{background-position:100% 50%}.memory-scene.scene-nocturno{background-position:0% 100%}.memory-scene.scene-nubes{background-position:100% 100%}
+.memory-modal .dialog{background:#fffffff2;backdrop-filter:blur(3px)}
+.memory-content{overflow:visible;padding:4px 0 0}
+.memory-content:before,.memory-background{display:none}
+.memory-heading{margin-bottom:18px;align-items:center;padding-right:20px}
+.memory-heading h2,.memory-heading h2 span{font-size:clamp(24px,5vw,34px);line-height:1.18;font-weight:inherit;overflow-wrap:anywhere}
+.memory-heading h2{padding:0}
+.memory-icon{background:none;border:0;flex:0 0 45px;width:45px;height:45px;font-size:35px;line-height:1}
+.memory-message{margin-bottom:12px;background:#fff;padding:18px 20px;line-height:1.58;font-size:18px}
+.memory-sender{margin:0 0 18px}
+.invite-controls{margin-top:12px}
+.invite-actions{display:grid;grid-template-columns:1fr 1.55fr;gap:8px}
+.invite-actions .outline{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;font-size:13px;text-decoration:none;padding:8px}
+.invite-actions .social-whatsapp{background:#d4edda;border-color:#c4dfca}
+.invite-hint{margin:10px 0 0;font-size:13px;line-height:1.45}
+@media(max-width:480px){.memory-heading h2,.memory-heading h2 span{font-size:clamp(24px,6vw,28px)}.memory-icon{flex-basis:42px;font-size:32px}.memory-message{font-size:17px;padding:15px}.invite-actions .outline{font-size:12px}}
+
+/* Beta 0.7.2: keep only image and link actions. */
+.invite-actions{display:block}
+.invite-actions .outline{width:100%;min-height:48px;font-size:16px}
+
+/* Beta 0.7.3: identical gift icons in the picker, luggage list and memory. */
+.gift-card .gift-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;font-size:32px;line-height:1}
+.gift-card>div{min-width:0;overflow-wrap:anywhere}

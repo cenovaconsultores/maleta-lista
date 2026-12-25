@@ -11,7 +11,7 @@ create table public.ml_cases (
 create table public.ml_gifts (
  id uuid primary key default gen_random_uuid(),
  case_code text not null references public.ml_cases(code) on delete cascade,
- kind text not null check(kind in ('postal','carta','boleto','etiqueta','recuerdo')),
+ kind text not null check(kind in ('postal','carta','boleto','etiqueta','recuerdo','frase','regalito')),
  color text not null check(color ~ '^#[0-9a-fA-F]{6}$'),
  sender text not null check(char_length(btrim(sender)) between 1 and 35),
  message text not null check(char_length(btrim(message)) between 1 and 500),

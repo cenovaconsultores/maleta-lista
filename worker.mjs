@@ -5,7 +5,7 @@ const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-25
 const codeRE=/^[A-HJ-NP-Z2-9]{10}$/;
 const secretRE=/^[A-HJ-NP-Z2-9]{26}$/;
 const hex=/^#[0-9a-f]{6}$/i;
-const types=['postal','carta','boleto','etiqueta','recuerdo'];
+const types=['postal','carta','boleto','etiqueta','recuerdo','frase','regalito'];
 const caps={adventure:5,classic:7,modern:10,elegant:6};
 const text=(s,max,required=true)=>{if(typeof s!=='string'||s.trim().length>max||(required&&!s.trim()))throw Error('bad_request');return s.trim()};
 const color=s=>{if(typeof s!=='string'||!hex.test(s))throw Error('bad_request');return s};
