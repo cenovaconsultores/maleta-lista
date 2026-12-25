@@ -6,25 +6,98 @@ const ART=[
  ['sol','Ruta del sol','#F6AE57','#24484A','SUNSET'],['despegue','Despegue','#D76558','#F9EAD0','VUELO'],['postal','De corazón','#D55761','#F8DCC0','CON AMOR'],['flor','Florece','#D4A5BA','#355B50','BLOOM'],['destino','Destino 2027','#2A5A6B','#F2CE78','2027'],['luna','Luna viajera','#283B64','#EFD69B','NOCHE'],['montana','Cumbre','#557F71','#F4D9A2','CUMBRE'],['destello','Nuevas rutas','#DB8F54','#244C53','RUTA 27'],['ritmo','Buen ritmo','#C46842','#F1D6A7','PLAY'],['suerte','Buena suerte','#77A077','#F9E5BA','SUERTE'],['nubes','Entre nubes','#82B5C4','#FCF4D8','SKY'],['caribe','Caribe','#41A3A0','#F7D282','CARIBE'],['hn','Honduras','#4A8FB7','#FFF7D8','HONDURAS'],['pasaporte','Pasaporte','#84586D','#F8D6A4','TRAVEL'],['cafe','Café y camino','#976848','#F2DCB1','CAFÉ'],['estrella27','Estrella del viajero','#E4BE50','#284958','NUEVO AÑO'],['corazon','Recuerdos','#B47260','#EDDABE','MEMORIES'],['brujula','Brújula','#5A8891','#F7E6C3','NORTE']
 ];
 // Original illustrated luggage patches: food, places, professions, hobbies and music.
-const COLLECTION=[
+const ORIGINAL_COLLECTION=[
  ['taco','Tacos','#F4C65C','#314E50','TACOS','Comida'],['pizza','Pizza','#D96754','#FFF4D8','PIZZA','Comida'],['coffee','Café','#966748','#F9E5BC','CAFÉ','Comida'],['burger','Hamburguesa','#F0AE60','#355D50','BURGER','Comida'],['sushi','Sushi','#E3A3AD','#284F55','SUSHI','Comida'],
- ['paris','París','#A6BECE','#304F67','PARÍS','Viajes'],['ny','Nueva York','#EBC16B','#344E63','NEW YORK','Viajes'],['mexico','México','#E59D61','#254F57','MÉXICO','Viajes'],['peru','Machu Picchu','#8AAD8C','#F8E8C9','PERÚ','Viajes'],['honduras','Honduras','#5DAEBB','#FFF5D4','HONDURAS','Viajes'],
+ ['paris','Francia','#A6BECE','#304F67','PARÍS','Viajes'],['ny','Estados Unidos','#EBC16B','#344E63','NEW YORK','Viajes'],['mexico','México','#E59D61','#254F57','MÉXICO','Viajes'],['peru','Perú','#8AAD8C','#F8E8C9','PERÚ','Viajes'],['honduras','Honduras','#5DAEBB','#FFF5D4','HONDURAS','Viajes'],
  ['med','Medicina','#79AFA3','#F9EACA','MEDICINA','Carreras'],['law','Derecho','#A47E91','#F9E7BF','DERECHO','Carreras'],['engineer','Ingeniería','#577F8C','#F7E3A9','INGENIERÍA','Carreras'],['psych','Psicología','#D49CAA','#304A50','PSICOLOGÍA','Carreras'],['business','Negocios','#EEC579','#314F5D','NEGOCIOS','Carreras'],
  ['photo','Fotografía','#9D9BAE','#FFF2D1','PHOTO','Hobbies'],['gaming','Videojuegos','#6F9E9A','#FFF0BE','PLAY','Hobbies'],['books','Lectura','#CF8169','#FBECCB','LEER','Hobbies'],['sport','Deporte','#79A6C0','#FBE8B7','SPORT','Hobbies'],['art','Arte','#E3B85D','#344E62','ARTE','Hobbies'],
  ['vinyl','Vinilo','#6D879D','#F9E5B8','VINYL','Música'],['guitar','Guitarra','#E0A66E','#4B4149','GUITARRA','Música'],['headphones','Audífonos','#CA8CA8','#F8E7C4','MUSIC','Música'],['mic','Micrófono','#D86F59','#FFF0C8','LIVE','Música'],['piano','Piano','#87A5B0','#334850','PIANO','Música']
 ];
+// International collection: Latin American destinations first, then other destinations.
+// The flag medallions are simplified travel illustrations rather than official flag replicas.
+const DESTINATIONS=[
+ ['guatemala','Guatemala','#79B6D7','#F8EED3','GUATEMALA','Viajes','v',['#69AACF','#FFF5E1','#69AACF'],'quetzal'],
+ ['belize','Belice','#5C7EA9','#F7E5CD','BELICE','Viajes','h',['#C84B55','#375F9D','#C84B55'],'circle'],
+ ['elsalvador','El Salvador','#7998D4','#F6E9D1','EL SALVADOR','Viajes','h',['#4267A9','#FFF5E3','#4267A9'],'mountain'],
+ ['nicaragua','Nicaragua','#80B4D2','#F7E5CA','NICARAGUA','Viajes','h',['#4F8CC9','#FFF7E5','#4F8CC9'],'mountain'],
+ ['costarica','Costa Rica','#CE7867','#F7E9CF','COSTA RICA','Viajes','h',['#345A91','#FFF6E4','#C95657','#FFF6E4','#345A91'],''],
+ ['panama','Panamá','#86A6B8','#F7E9CE','PANAMÁ','Viajes','panama',[],''],
+ ['cuba','Cuba','#85A4C5','#F7EAD5','CUBA','Viajes','triangle',['#4267A0','#FFF5E4','#4267A0','#FFF5E4','#4267A0'],'star'],
+ ['dominicana','Rep. Dominicana','#C98280','#F9E9D2','DOMINICANA','Viajes','dominicana',[],''],
+ ['haiti','Haití','#6A8EBC','#F7EAD4','HAITÍ','Viajes','h',['#315EA0','#C75458'],'circle'],
+ ['puertorico','Puerto Rico','#D28376','#F8EBD6','PUERTO RICO','Viajes','triangle',['#C45459','#FFF5E4','#C45459','#FFF5E4','#C45459'],'blue'],
+ ['colombia','Colombia','#E2BC61','#254F56','COLOMBIA','Viajes','h',['#F1C65A','#345D9F','#C85051'],''],
+ ['venezuela','Venezuela','#E3B76A','#315263','VENEZUELA','Viajes','h',['#EEC657','#345E9C','#C85458'],'stars'],
+ ['ecuador','Ecuador','#DAB35E','#36546A','ECUADOR','Viajes','h',['#F0C650','#426AA3','#CB5358'],'mountain'],
+ ['bolivia','Bolivia','#8EAC81','#F8E8C5','BOLIVIA','Viajes','h',['#C75253','#EAC65A','#5E9469'],''],
+ ['brasil','Brasil','#82AD80','#FBE9CB','BRASIL','Viajes','brasil',[],''],
+ ['paraguay','Paraguay','#CC8380','#F8E9D1','PARAGUAY','Viajes','h',['#C95358','#FFF2D9','#4069AA'],'star'],
+ ['uruguay','Uruguay','#83ACCB','#F8E9D1','URUGUAY','Viajes','uruguay',[],''],
+ ['argentina','Argentina','#90BDDB','#FCEDD0','ARGENTINA','Viajes','h',['#73B2D2','#FFF6E4','#73B2D2'],'sun'],
+ ['chile','Chile','#C47775','#F8E9D1','CHILE','Viajes','chile',[],''],
+ ['guyana','Guyana','#79AC82','#F8E9D1','GUYANA','Viajes','guyana',[],''],
+ ['suriname','Surinam','#76A890','#F8E9D1','SURINAM','Viajes','h',['#548B61','#FFF1D9','#BF5359','#FFF1D9','#548B61'],'star'],
+ ['spain','España','#D68B65','#F8E9D1','ESPAÑA','Viajes','h',['#C65353','#ECC052','#C65353'],''],
+ ['italy','Italia','#98B79A','#F9E8C9','ITALIA','Viajes','v',['#57936B','#FFF5DE','#C75A58'],''],
+ ['uk','Reino Unido','#8298B7','#F8E9D1','REINO UNIDO','Viajes','uk',[],''],
+ ['japan','Japón','#DCA19D','#F8E9D1','JAPÓN','Viajes','japan',[],''],
+ ['canada','Canadá','#CF837D','#F8E9D1','CANADÁ','Viajes','v',['#C85057','#FFF5DE','#C85057'],'maple']
+];
+const EXTRA=[
+ ['baleada','Baleadas','#E8BE73','#39595B','BALEADAS','Comida'],['pupusa','Pupusas','#CE9D67','#FFF1D0','PUPUSAS','Comida'],['ramen','Ramen','#D58B70','#F9E8D3','RAMEN','Comida'],['pasta','Pasta','#A7B68C','#3E5952','PASTA','Comida'],['icecream','Helado','#D8A5B3','#FCEFCE','HELADO','Comida'],
+ ['nursing','Enfermería','#92B8B1','#F9E8D4','ENFERMERÍA','Carreras'],['teaching','Educación','#E3BA73','#35565B','EDUCACIÓN','Carreras'],['architecture','Arquitectura','#829BB2','#F5E9D0','ARQUITECTURA','Carreras'],['accounting','Contabilidad','#A7B58C','#345D55','CONTABILIDAD','Carreras'],['computing','Informática','#8996BA','#F7E6C6','INFORMÁTICA','Carreras'],
+ ['cooking','Cocina','#D79B76','#F9E8D3','COCINA','Hobbies'],['hiking','Senderismo','#8FAE91','#FBE7C8','SENDERISMO','Hobbies'],['dance','Baile','#D69C9E','#F7E6D2','BAILE','Hobbies'],['gardening','Jardinería','#A3BD94','#36554A','JARDINERÍA','Hobbies'],['cinema','Cine','#839AB1','#FBE8CA','CINE','Hobbies'],
+ ['genre_pop','Pop','#DCA9B7','#4C526A','POP','Música'],['genre_rock','Rock','#A96C63','#FBDEAD','ROCK','Música'],['genre_reggaeton','Reggaetón','#D4A96E','#335B59','REGGAETÓN','Música'],['genre_salsa','Salsa','#D57D69','#FFF0C9','SALSA','Música'],['genre_bachata','Bachata','#A89AC0','#F9E7CC','BACHATA','Música'],['genre_merengue','Merengue','#E0B96B','#395D5D','MERENGUE','Música'],['genre_electronic','Electrónica','#80A6B9','#F7E7CA','ELECTRÓNICA','Música'],['genre_hiphop','Hip-hop','#8EAEA0','#38555A','HIP-HOP','Música'],['genre_regional','Regional mexicano','#C79A75','#F7E4C2','REGIONAL','Música'],['genre_jazz','Jazz','#8196B8','#F5DEAE','JAZZ','Música']
+];
+const original=(id)=>ORIGINAL_COLLECTION.find(d=>d[0]===id);
+const originals=cat=>ORIGINAL_COLLECTION.filter(d=>d[5]===cat);
+const extras=cat=>EXTRA.filter(d=>d[5]===cat);
+const COLLECTION=[
+ ...originals('Comida'),...extras('Comida'),
+ original('honduras'),original('mexico'),...DESTINATIONS.slice(0,13),original('peru'),...DESTINATIONS.slice(13,21),
+ original('paris'),original('ny'),...DESTINATIONS.slice(21),
+ ...originals('Carreras'),...extras('Carreras'),
+ ...originals('Hobbies'),...extras('Hobbies'),
+ ...extras('Música')
+];
+const countryArt=new Map(DESTINATIONS.map(d=>[d[0],d]));
+function drawCountryEmblem(c,d){
+ const [,,,,, ,style,colors,symbol]=d;
+ const x=-76,y=-46,w=152,h=92,cream='#FFF5E4',navy='#35546A',red='#C65359',gold='#EAC45F',green='#4D8C65';
+ c.save();round(c,x,y,w,h,11);c.clip();c.fillStyle=cream;c.fillRect(x,y,w,h);
+ const fill=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+ if(style==='h'||style==='triangle'){colors.forEach((color,i)=>fill(x,y+h*i/colors.length,w,h/colors.length+.5,color))}
+ if(style==='v')colors.forEach((color,i)=>fill(x+w*i/colors.length,y,w/colors.length+.5,h,color));
+ if(style==='triangle'){poly(c,[[x,y],[x+w*.49,0],[x,y+h]],symbol==='blue'?navy:red);star(c,x+25,0,15,cream)}
+ if(style==='panama'||style==='dominicana'){fill(x,y,w/2,h/2,style==='panama'?cream:navy);fill(0,y,w/2,h/2,red);fill(x,0,w/2,h/2,style==='panama'?navy:red);fill(0,0,w/2,h/2,style==='panama'?cream:navy);if(style==='panama'){star(c,-38,-23,12,navy);star(c,38,23,12,red)}else{fill(-6,y,12,h,cream);fill(x,-6,w,12,cream)}}
+ if(style==='brasil'){fill(x,y,w,h,green);poly(c,[[0,y+6],[68,0],[0,40],[-68,0]],gold);circle(c,0,0,25,navy);line(c,[[-22,-5],[0,2],[22,9]],cream,4)}
+ if(style==='uruguay'){for(let i=1;i<9;i+=2)fill(x,y+i*h/9,w,h/9,'#528CC1');fill(x,y,58,51,cream);circle(c,x+28,y+25,10,gold);star(c,x+28,y+25,17,gold)}
+ if(style==='chile'){fill(x,0,w,h/2,red);fill(x,y,51,h/2,navy);star(c,x+25,-23,15,cream)}
+ if(style==='guyana'){fill(x,y,w,h,green);poly(c,[[x,y],[x+w,0],[x,y+h]],cream);poly(c,[[x,y+5],[x+w-10,0],[x,y+h-5]],gold);poly(c,[[x,y],[x+76,0],[x,y+h]],navy);poly(c,[[x,y+6],[x+65,0],[x,y+h-6]],red)}
+ if(style==='uk'){fill(x,y,w,h,navy);line(c,[[x,y],[x+w,y+h]],cream,17);line(c,[[x,y+h],[x+w,y]],cream,17);line(c,[[x,y],[x+w,y+h]],red,7);line(c,[[x,y+h],[x+w,y]],red,7);fill(-12,y,24,h,cream);fill(x,-12,w,24,cream);fill(-7,y,14,h,red);fill(x,-7,w,14,red)}
+ if(style==='japan')circle(c,0,0,25,red);
+ if(symbol==='sun'){star(c,0,0,19,gold);circle(c,0,0,11,gold)}
+ if(symbol==='mountain'){circle(c,0,0,16,cream);poly(c,[[-12,9],[0,-10],[12,9]],green);line(c,[[-11,10],[11,10]],navy,2)}
+ if(symbol==='circle'){circle(c,0,0,17,cream);circle(c,0,0,10,green)}
+ if(symbol==='quetzal'){circle(c,0,0,16,cream);poly(c,[[-7,-10],[10,-4],[2,5],[-6,16],[-4,0]],green)}
+ if(symbol==='stars')for(let i=0;i<8;i++)star(c,-24+i*7,-3-Math.sin(i*Math.PI/7)*8,3.5,cream);
+ if(symbol==='star'&&style==='h')star(c,0,0,16,gold);
+ if(symbol==='maple')poly(c,[[0,-28],[8,-13],[18,-18],[15,-4],[32,-7],[24,7],[12,13],[15,20],[3,17],[3,28],[-3,28],[-3,17],[-15,20],[-12,13],[-24,7],[-32,-7],[-15,-4],[-18,-18],[-8,-13]],red);
+ c.restore();round(c,x,y,w,h,11);c.strokeStyle=cream;c.lineWidth=4;c.stroke();star(c,-73,-62,9,cream);star(c,73,59,9,cream);
+}
 function drawCollectionSticker(canvas,d){
- canvas.width=256;canvas.height=256;const c=canvas.getContext('2d');if(!c)return;const [k,title,bg,fg,label,cat]=d;const n=COLLECTION.indexOf(d);c.clearRect(0,0,256,256);c.save();c.translate(128,128);const kind=n%5;
+ canvas.width=256;canvas.height=256;const c=canvas.getContext('2d');if(!c)return;const [k,title,bg,fg,label,cat]=d;const old=ORIGINAL_COLLECTION.indexOf(d),n=old>=0?old:ORIGINAL_COLLECTION.length+COLLECTION.indexOf(d);c.clearRect(0,0,256,256);c.save();c.translate(128,128);const kind=n%5;
  const shape=(s)=>{if(kind===0){c.beginPath();c.arc(0,0,115*s,0,Math.PI*2);c.closePath()}else if(kind===1)round(c,-111*s,-103*s,222*s,206*s,17*s);else if(kind===2)path(c,[[0,-121*s],[104*s,-64*s],[111*s,46*s],[0,119*s],[-111*s,46*s],[-104*s,-64*s]]);else if(kind===3){round(c,-99*s,-116*s,198*s,232*s,32*s)}else{path(c,[[-93*s,-87*s],[0,-116*s],[97*s,-87*s],[111*s,28*s],[62*s,105*s],[-62*s,105*s],[-111*s,28*s]])}};
  shape(1);c.fillStyle='#FFF9EC';c.fill();c.strokeStyle='#FFF9EC';c.lineWidth=5;c.stroke();c.save();shape(.90);c.clip();c.fillStyle=bg;c.fillRect(-130,-130,260,260);
  // offset sunburst and subtle printed registration marks
  c.save();c.globalAlpha=.14;for(let i=0;i<12;i++){c.rotate(Math.PI/6);poly(c,[[0,-20],[-12,-138],[12,-138]],'#fff6df')}c.restore();
- const cream='#FFF1CF',ink='#2F4D52',red='#B64E4A',green='#55845D',gold='#F5D47B';
+ const cream='#FFF1CF',ink='#2F4D52',red='#B64E4A',green='#55845D',gold='#F5D47B',teal='#398A85';
  const rr=(x,y,w,h,r,fill)=>{round(c,x,y,w,h,r);c.fillStyle=fill;c.fill()};
  const ellipse=(x,y,rx,ry,col)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=col;c.fill()};
  const stroke=(pts,col,width=5)=>line(c,pts,col,width);
  c.save();c.translate(0,-15);
- if(k==='taco'){c.save();c.rotate(-.12);c.beginPath();c.arc(0,8,65,Math.PI,0);c.lineTo(66,37);c.lineTo(-66,37);c.closePath();c.fillStyle=cream;c.fill();for(let i=0;i<9;i++)circle(c,-55+i*13,-12+Math.sin(i*2)*10,11,i%3===0?red:i%3===1?green:'#815139');c.beginPath();c.arc(0,9,62,Math.PI,0);c.lineTo(59,39);c.lineTo(-60,39);c.closePath();c.fillStyle='#E7A643';c.fill();for(let i=0;i<15;i++)circle(c,-42+(i*23)%84,3+(i*19)%32,1.8,'#A96D31');c.restore()}
+ if(countryArt.has(k)){drawCountryEmblem(c,countryArt.get(k))}
+ else if(k==='taco'){c.save();c.rotate(-.12);c.beginPath();c.arc(0,8,65,Math.PI,0);c.lineTo(66,37);c.lineTo(-66,37);c.closePath();c.fillStyle=cream;c.fill();for(let i=0;i<9;i++)circle(c,-55+i*13,-12+Math.sin(i*2)*10,11,i%3===0?red:i%3===1?green:'#815139');c.beginPath();c.arc(0,9,62,Math.PI,0);c.lineTo(59,39);c.lineTo(-60,39);c.closePath();c.fillStyle='#E7A643';c.fill();for(let i=0;i<15;i++)circle(c,-42+(i*23)%84,3+(i*19)%32,1.8,'#A96D31');c.restore()}
  else if(k==='pizza'){poly(c,[[-51,-53],[57,-38],[0,59]],'#C87C35');poly(c,[[-42,-43],[49,-30],[1,47]],gold);stroke([[-53,-52],[-10,-59],[58,-39]],cream,12);for(const [x,y] of [[-19,-22],[22,-19],[2,10]]){circle(c,x,y,10,red);circle(c,x-3,y-3,2,'#EBB38A')}for(const [x,y] of [[-10,21],[30,-26],[-32,-39]])stroke([[x-4,y+5],[x+7,y-6]],green,5)}
  else if(k==='coffee'){ellipse(0,38,68,12,cream);rr(-49,-35,98,69,15,cream);c.beginPath();c.arc(48,0,25,-Math.PI/2,Math.PI/2);c.strokeStyle=cream;c.lineWidth=11;c.stroke();ellipse(0,-31,44,12,'#62412D');miniHeart(c,0,-30,14,gold);for(let x of [-22,22])stroke([[x,-50],[x-7,-62],[x+2,-72]],cream,5)}
  else if(k==='burger'){c.beginPath();c.arc(0,-9,61,Math.PI,0);c.closePath();c.fillStyle='#D69945';c.fill();for(let i=0;i<7;i++)stroke([[-42+i*14,-25-(i%2)*8],[-35+i*14,-22-(i%2)*8]],cream,3);rr(-64,-4,128,12,5,green);rr(-60,8,120,18,8,'#764B35');poly(c,[[-54,24],[54,24],[17,37],[-11,28]],gold);rr(-61,31,122,20,10,'#D99C50')}
@@ -48,11 +121,30 @@ function drawCollectionSticker(canvas,d){
  else if(k==='guitar'){c.save();c.rotate(-.58);ellipse(0,22,36,40,cream);ellipse(0,-6,27,30,cream);circle(c,0,5,13,ink);rr(-7,-72,14,80,3,ink);rr(-12,-76,24,24,3,red);stroke([[-18,31],[18,31]],red,6);for(let i=-3;i<=3;i+=3)stroke([[i,32],[i,-65]],'#E8CDA8',1.5);c.restore()}
  else if(k==='headphones'){c.beginPath();c.arc(0,-7,52,Math.PI,0);c.strokeStyle=ink;c.lineWidth=15;c.stroke();stroke([[-52,-7],[-52,32]],ink,10);stroke([[52,-7],[52,32]],ink,10);rr(-66,4,31,49,10,cream);rr(35,4,31,49,10,cream);for(let x of [-50,50])rr(x-7,10,14,35,5,gold)}
  else if(k==='mic'){rr(-25,-61,50,82,24,cream);for(let y=-49;y<0;y+=11)stroke([[-19,y],[19,y]],ink,3);c.beginPath();c.arc(0,-8,40,0,Math.PI);c.strokeStyle=cream;c.lineWidth=7;c.stroke();stroke([[0,32],[0,48]],cream,7);stroke([[-23,48],[23,48]],cream,7);star(c,61,-50,11,gold)}
+ else if(k==='baleada'||k==='pupusa'){ellipse(0,24,71,34,cream);ellipse(0,13,65,29,'#D8A45F');if(k==='baleada'){c.beginPath();c.arc(0,11,60,Math.PI,0);c.closePath();c.fillStyle='#F0CE8E';c.fill();for(let i=0;i<8;i++)circle(c,-45+i*13,6+(i%2)*7,6,i%2?green:'#83563F');poly(c,[[-59,12],[57,12],[35,34],[-38,34]],gold)}else{for(let i=0;i<15;i++)circle(c,-45+(i*17)%91,-2+(i*13)%28,2.5,'#AD784C');stroke([[12,-16],[44,-32],[58,-22]],green,7)}}
+ else if(k==='ramen'||k==='pasta'){ellipse(0,8,69,31,cream);ellipse(0,7,55,21,'#D7A74A');for(let i=0;i<6;i++)stroke([[-46+i*13,1],[-37+i*13,-12],[-28+i*13,10]],gold,7);if(k==='ramen'){poly(c,[[-67,11],[-45,48],[45,48],[67,11]],ink);stroke([[-57,-44],[64,-5]],cream,6);stroke([[-51,-56],[69,-13]],cream,6);circle(c,-16,3,12,'#F7E5CC');circle(c,-16,3,6,red)}else{for(let i=0;i<5;i++)circle(c,-40+i*18,10+(i%2)*9,6,red);stroke([[-15,-16],[7,-23],[16,-7]],green,6)}}
+ else if(k==='icecream'){poly(c,[[-35,7],[35,7],[0,65]],'#B7854E');for(let i=0;i<4;i++)stroke([[-27+i*10,16],[5+i*4,43]],gold,2);circle(c,-20,-10,31,'#F8DBA4');circle(c,20,-10,31,'#F5B5B0');circle(c,0,-39,29,cream);circle(c,0,-68,8,red)}
+ else if(k==='nursing'){rr(-58,-43,116,89,15,cream);rr(-22,-57,44,25,6,cream);rr(-9,-24,18,49,4,red);rr(-26,-8,52,18,4,red);stroke([[-65,44],[-35,44],[-23,29],[-11,61],[1,44],[58,44]],ink,4)}
+ else if(k==='teaching'){poly(c,[[-66,-40],[-7,-24],[-7,46],[-66,26]],cream);poly(c,[[7,-24],[66,-40],[66,26],[7,46]],cream);for(let i=0;i<4;i++){stroke([[-54,-17+i*11],[-19,-7+i*11]],ink,3);stroke([[19,-7+i*11],[54,-17+i*11]],ink,3)}star(c,0,-59,15,gold)}
+ else if(k==='architecture'){poly(c,[[-65,47],[-65,-35],[24,-35],[24,-67],[65,-48],[65,47]],cream);for(let i=0;i<4;i++)for(let j=0;j<3;j++)rr(-54+i*27,-22+j*24,14,13,2,ink);stroke([[-75,48],[77,48]],gold,6)}
+ else if(k==='accounting'||k==='computing'){rr(-62,-47,124,86,9,ink);rr(-54,-38,108,63,4,cream);if(k==='accounting'){for(let i=0;i<4;i++)rr(-43+i*23,15-i*11,17,11+i*11,2,teal);stroke([[-44,3],[-12,-9],[8,-3],[46,-30]],red,4)}else{stroke([[-14,-25],[-38,-7],[-14,12]],teal,6);stroke([[14,-25],[38,-7],[14,12]],teal,6);stroke([[8,-30],[-8,17]],red,5)}rr(-16,40,32,9,2,ink);rr(-40,50,80,7,2,ink)}
+ else if(k==='cooking'){ellipse(-7,27,57,11,cream);rr(-48,-5,82,41,12,ink);stroke([[33,7],[67,-13]],ink,11);for(let j=0;j<3;j++)stroke([[-31+j*24,-15],[-39+j*24,-34],[-29+j*24,-54]],cream,5)}
+ else if(k==='hiking'){circle(c,43,-43,25,gold);mountains(c,0,6,ink,cream);stroke([[-67,47],[-20,29],[5,42],[60,11]],gold,7);star(c,-61,-52,8,cream)}
+ else if(k==='dance'){for(let i=0;i<2;i++){let x=i?23:-26,y=i?-12:9;c.save();c.translate(x,y);c.rotate(i?-.5:.4);rr(-13,-48,26,63,10,cream);ellipse(0,16,24,17,red);c.restore()}star(c,-65,-45,10,gold);star(c,66,28,10,gold)}
+ else if(k==='gardening'){poly(c,[[-38,14],[38,14],[26,53],[-26,53]],'#AE7659');rr(-42,8,84,14,4,cream);stroke([[0,9],[0,-48]],green,7);ellipse(-22,-25,25,13,ink);ellipse(21,-43,25,12,green);circle(c,0,-51,13,gold)}
+ else if(k==='cinema'){rr(-64,-22,128,72,6,ink);rr(-65,-49,130,25,4,cream);for(let i=0;i<6;i++)poly(c,[[-60+i*24,-49],[-48+i*24,-49],[-63+i*24,-24],[-75+i*24,-24]],ink);poly(c,[[-13,-9],[24,13],[-13,34]],gold)}
+ else if(k==='genre_pop'){circle(c,0,0,50,cream);star(c,0,-5,44,red);star(c,-61,-46,12,gold);star(c,63,34,12,gold)}
+ else if(k==='genre_rock'){poly(c,[[-13,-76],[45,-67],[6,-9],[48,-9],[-35,67],[-2,8],[-48,8]],gold);star(c,-63,-45,12,cream);star(c,64,37,10,cream)}
+ else if(k==='genre_reggaeton'||k==='genre_hiphop'){rr(-58,-50,116,101,10,ink);circle(c,-25,4,26,cream);circle(c,25,4,26,cream);circle(c,-25,4,14,teal);circle(c,25,4,14,red);rr(-45,-40,90,10,3,gold);for(let i=0;i<3;i++)stroke([[48+i*7,-66],[58+i*7,-57]],cream,3)}
+ else if(k==='genre_salsa'||k==='genre_merengue'){for(let i=0;i<2;i++){const x=i?30:-37;poly(c,[[x-29,-28],[x+29,-28],[x+20,48],[x-20,48]],i?gold:cream);ellipse(x,-28,30,10,ink);for(let j=0;j<3;j++)stroke([[x-19+j*19,-15],[x-13+j*13,38]],red,3)}star(c,-66,-58,10,gold);star(c,62,-54,10,cream)}
+ else if(k==='genre_bachata'||k==='genre_regional'){c.save();c.rotate(-.55);ellipse(0,24,35,38,cream);ellipse(0,-4,24,28,cream);circle(c,0,5,12,ink);rr(-7,-64,14,70,3,ink);rr(-12,-74,24,24,4,gold);stroke([[-16,30],[16,30]],red,5);c.restore();if(k==='genre_regional'){ellipse(35,-49,35,11,gold);rr(18,-69,35,19,7,gold)}else miniHeart(c,55,-50,12,red)}
+ else if(k==='genre_electronic'){rr(-68,-39,136,78,9,ink);for(let i=0;i<7;i++)rr(-58+i*17,-14,14,43,2,cream);for(let i=0;i<6;i++)circle(c,-52+i*20,-26,4,i%2?red:gold);star(c,63,-59,10,cream)}
+ else if(k==='genre_jazz'){c.beginPath();c.moveTo(14,-62);c.bezierCurveTo(-16,-56,8,17,-18,34);c.bezierCurveTo(-55,57,-64,8,-38,-3);c.strokeStyle=gold;c.lineWidth=16;c.lineCap='round';c.stroke();poly(c,[[-56,-5],[-25,-18],[-23,14],[-53,16]],gold);for(let i=0;i<4;i++)circle(c,5-i*4,-31+i*13,4,ink);star(c,50,-38,10,cream)}
  else if(k==='piano'){rr(-73,-38,146,81,7,cream);for(let i=1;i<8;i++)stroke([[-73+i*18,-36],[-73+i*18,42]],ink,2.5);for(let i of [1,2,4,5,6])rr(-73+i*18-6,-38,12,48,2,ink);star(c,59,-58,10,cream)}
- c.restore();c.fillStyle='#FFF3D8';c.fillRect(-130,55,260,42);caption(c,label,0,82,label.length>8?16:21,ink);c.restore();shape(1);c.strokeStyle='#CBB185';c.lineWidth=1.8;c.stroke();c.restore();
+ c.restore();c.fillStyle='#FFF3D8';c.fillRect(-130,55,260,42);caption(c,label,0,82,label.length>11?13:label.length>8?16:21,ink);c.restore();shape(1);c.strokeStyle='#CBB185';c.lineWidth=1.8;c.stroke();c.restore();
 }
 
-ART.push(...COLLECTION);
+ART.push(...ORIGINAL_COLLECTION,...EXTRA,...DESTINATIONS);
 const id=s=>{const k=typeof s==='object'&&s?s.id:s;return LEGACY[k]||k};
 const artInfo=s=>ART.find(a=>a[0]===id(s))||ART[0];
 function path(c,pts,closed=true){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));if(closed)c.closePath()}

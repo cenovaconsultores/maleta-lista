@@ -262,3 +262,27 @@ body{background:radial-gradient(ellipse at 50% 0%,#fffbed 0,#fdf7e9 50%,#f7edda 
 .hero-3d .case3d,.hero-halo{transition-duration:.18s}
 .hero-showcase-controls{justify-content:center}
 @media(max-width:690px){.festive-steps .step-sticker{flex-basis:66px;width:66px;height:66px}.festive-steps .step-item{gap:12px}}
+
+/* Beta 0.5 — focused welcome actions and a compact expanded sticker library. */
+.hero-3d{height:370px}
+.hero-3d .case3d{height:350px}
+.festive-actions{gap:15px;margin-top:17px;padding:0 14px 11px}
+.festive-actions .primary{padding:18px 30px;min-height:60px}
+.festive-actions .hero-arrow{font-family:Arial,sans-serif;font-size:20px;line-height:1}
+.festive-actions .access-pill{padding:13px 20px;max-width:100%}
+.festive-actions .demo-link{padding:6px 0}
+.dock-pages{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:9px;color:#536b67}
+.dock-pages[hidden]{display:none}
+.dock-pages .outline.small{padding:6px 11px;min-height:36px;font-size:12px;white-space:nowrap}
+.dock-pages button:disabled{opacity:.4;cursor:default}
+#stickerPageLabel{font-size:11px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.dock-gallery .dock-sticker span{overflow-wrap:anywhere}
+@media(max-width:690px){
+ .hero-3d{height:300px}
+ .hero-3d .case3d{height:293px}
+ .festive-actions{margin-top:15px;gap:15px;padding-inline:6px}
+ .festive-actions .primary{min-height:58px;padding:16px 22px}
+ .festive-actions .access-pill{padding:12px 16px}
+ .dock-pages .outline.small{min-height:40px;padding:7px 9px;font-size:11px}
+ .dock-gallery .dock-sticker{min-height:70px;padding-inline:2px}
+}
