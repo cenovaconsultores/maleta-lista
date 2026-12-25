@@ -1,0 +1,9 @@
+{
+  "name": "maleta-lista",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "vars": { "SUPABASE_URL": "https://yrvumvzerdtxaibjiuza.supabase.co" },
+  "observability": { "enabled": false }
+}
