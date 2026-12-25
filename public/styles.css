@@ -232,9 +232,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#fffbed 0,#fdf7e9 50%,#f7edda 
 .hero-3d .case-canvas,.hero-3d .interactive-orbit{touch-action:pan-y}
 .hero-showcase-controls{display:flex;align-items:center;justify-content:center;gap:6px;position:relative;z-index:4;margin-top:-9px;min-height:32px;max-width:100%}
 .hero-showcase-controls .hero-model-hint{margin:0;font-weight:650;color:#536965;white-space:nowrap}
-.hero-pause{font-family:inherit;line-height:1.2;font-size:12px;font-weight:600;color:#516565;background:#fffcf4d9;border:1px solid #ded4c1;border-radius:999px;padding:7px 11px;min-height:32px;white-space:nowrap}
-.hero-pause:hover{background:#fffdf8;border-color:#a9ad9c}
-.hero-paused .confetti{animation-play-state:paused}
 .festive-steps{max-width:1030px;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:25px 4px 25px;margin-bottom:40px;perspective:1000px}
 .festive-steps h2{grid-column:1/-1;margin:0 0 7px;text-align:center;font:500 clamp(26px,3.5vw,39px)/1.12 var(--display);letter-spacing:-.04em;color:#344f5d}
 .festive-steps .step-item{--entry:8deg;position:relative;display:flex;align-items:flex-start;gap:13px;padding:24px 18px;min-width:0;border:1px solid #e6dac4;border-radius:20px;background:#fffaf1;box-shadow:0 8px 20px #6355390a;transform:perspective(800px) rotateY(0) translateY(0);transition:transform .7s cubic-bezier(.22,.61,.36,1),opacity .65s ease;opacity:1}
@@ -249,7 +246,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#fffbed 0,#fdf7e9 50%,#f7edda 
 .festive-steps .step-item div span{line-height:1.45}
 @media(max-width:690px){
  .hero-showcase-controls{margin-top:-9px;gap:5px}
- .hero-showcase-controls .hero-model-hint,.hero-pause{font-size:11px}
+ .hero-showcase-controls .hero-model-hint{font-size:11px}
  .hero-word{min-width:12ch}
  .festive-steps{grid-template-columns:1fr;gap:10px;padding:18px 0;margin:0 17px 25px}
  .festive-steps h2{margin-bottom:7px}
@@ -257,3 +254,11 @@ body{background:radial-gradient(ellipse at 50% 0%,#fffbed 0,#fdf7e9 50%,#f7edda 
  .festive-steps.scroll-reveal .step-item:not(.step-visible){transform:translateY(20px) scale(.98)}
 }
 @media(prefers-reduced-motion:reduce){.festive-steps.scroll-reveal .step-item:not(.step-visible){opacity:1;transform:none}.hero-3d .case3d{will-change:auto}.festive-copy.hero-changing .hero-word,.hero-3d.hero-changing .case3d{opacity:1;transform:none}}
+
+/* Beta 0.4 — original travel patch illustrations and a quicker automatic showcase. */
+.festive-steps .step-sticker{display:block;flex:0 0 72px;width:72px;height:72px;object-fit:contain;align-self:center;filter:drop-shadow(0 2px 2px #6b56351f)}
+.festive-steps .step-item{align-items:center;gap:12px}
+.hero-word{transition-duration:.18s}
+.hero-3d .case3d,.hero-halo{transition-duration:.18s}
+.hero-showcase-controls{justify-content:center}
+@media(max-width:690px){.festive-steps .step-sticker{flex-basis:66px;width:66px;height:66px}.festive-steps .step-item{gap:12px}}

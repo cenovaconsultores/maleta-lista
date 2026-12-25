@@ -57,10 +57,10 @@ let homeMotion=null;
 function stopHomeMotion(){homeMotion?.();homeMotion=null}
 function setupHomeMotion(){
  stopHomeMotion();
- const hero=$('.hero-3d'),word=$('#heroWord'),label=$('#heroModelLabel'),pause=$('#heroPause'),copy=$('.festive-copy'),steps=$('.festive-steps');
- if(!hero||!word||!label||!pause||!copy||!steps)return;
+ const hero=$('.hero-3d'),word=$('#heroWord'),label=$('#heroModelLabel'),copy=$('.festive-copy'),steps=$('.festive-steps');
+ if(!hero||!word||!label||!copy||!steps)return;
  const media=window.matchMedia('(prefers-reduced-motion: reduce)'),life=new AbortController(),opts={signal:life.signal};
- let index=0,paused=media.matches,visible=true,timer=0,swap=0;
+ let index=0,dragging=null,visible=true,timer=0,swap=0;
  const clear=()=>{clearTimeout(timer);clearTimeout(swap);timer=swap=0;hero.classList.remove('hero-changing');copy.classList.remove('hero-changing')};
  function renderVariant(v){
   const next={...landingDraft,model:v.model,color:v.color,tag:v.tag,stickers:Maleta3D.normalizeStickers(landingDraft.stickers,v.model)};
@@ -72,18 +72,21 @@ function setupHomeMotion(){
   hero.style.setProperty('--hero-glow',v.glow);copy.style.setProperty('--hero-word-bg',v.glow);copy.style.setProperty('--hero-word-ink',v.ink);
   word.textContent=v.word;label.textContent=name+' · '+color;
  }
- function schedule(){if(paused||!visible||document.hidden||!hero.isConnected)return;timer=setTimeout(()=>{
-   if(paused||!visible||document.hidden||!hero.isConnected)return;
+ function schedule(){if(media.matches||dragging!==null||!visible||document.hidden||!hero.isConnected)return;timer=setTimeout(()=>{
+   if(media.matches||dragging!==null||!visible||document.hidden||!hero.isConnected)return;
    hero.classList.add('hero-changing');copy.classList.add('hero-changing');
-   swap=setTimeout(()=>{if(!hero.isConnected)return;index=(index+1)%HERO_VARIANTS.length;renderVariant(HERO_VARIANTS[index]);hero.classList.remove('hero-changing');copy.classList.remove('hero-changing');schedule()},260);
- },4200)}
- function setPaused(next){paused=next;clear();pause.textContent=paused?'▶ Animar':'Ⅱ Pausar';pause.setAttribute('aria-label',paused?'Reanudar la animación de portada':'Pausar la animación de portada');pause.setAttribute('aria-pressed',String(paused));hero.classList.toggle('hero-paused',paused);if(!paused)schedule()}
- renderVariant(HERO_VARIANTS[0]);setPaused(paused);
- pause.addEventListener('click',()=>setPaused(!paused),opts);
- hero.addEventListener('pointerdown',e=>{if(e.target.closest('.case3d'))setPaused(true)},opts);
- hero.addEventListener('keydown',e=>{if(e.target.closest('.case3d')&&['ArrowLeft','ArrowRight'].includes(e.key))setPaused(true)},opts);
- document.addEventListener('visibilitychange',()=>{clear();schedule()},opts);
- media.addEventListener?.('change',e=>{if(e.matches){setPaused(true);steps.querySelectorAll('.step-item').forEach(el=>el.classList.add('step-visible'))}},opts);
+   swap=setTimeout(()=>{if(!hero.isConnected||media.matches||dragging!==null||!visible||document.hidden)return;index=(index+1)%HERO_VARIANTS.length;renderVariant(HERO_VARIANTS[index]);hero.classList.remove('hero-changing');copy.classList.remove('hero-changing');schedule()},180);
+ },2100)}
+ function restart(){clear();schedule()}
+ function release(e){if(dragging===null||e?.pointerId!==undefined&&e.pointerId!==dragging)return;dragging=null;restart()}
+ renderVariant(HERO_VARIANTS[0]);schedule();
+ // Touching the model holds the current variant only during the gesture; rotation never requires a restart button.
+ hero.addEventListener('pointerdown',e=>{if(e.isPrimary!==false&&e.button===0&&e.target.closest('.case3d')){dragging=e.pointerId;clear()}},opts);
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(event,release,opts);
+ window.addEventListener('blur',()=>release(),opts);
+ hero.addEventListener('keydown',e=>{if(e.target.closest('.case3d')&&['ArrowLeft','ArrowRight'].includes(e.key))restart()},opts);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)dragging=null;restart()},opts);
+ media.addEventListener?.('change',e=>{restart();if(e.matches)steps.querySelectorAll('.step-item').forEach(el=>el.classList.add('step-visible'))},opts);
  let observer=null;
  if(typeof IntersectionObserver==='function'){
    observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.target===hero){visible=entry.isIntersecting;clear();schedule()}else if(entry.isIntersecting){entry.target.classList.add('step-visible');observer.unobserve(entry.target)}}},{threshold:.15});
@@ -92,7 +95,7 @@ function setupHomeMotion(){
  }
  homeMotion=()=>{clear();life.abort();observer?.disconnect()};
 }
-function home(){stopHomeMotion();const pieces=Array.from({length:30},(_,i)=>`<i class="confetti" style="--x:${(i*47+13)%96}%;--y:${(i*31+5)%100}%;--r:${i*57}deg;--c:${['#e5a647','#db6957','#54a89b','#46657a'][i%4]};--d:${i%6*.6}s"></i>`).join('');app.innerHTML=`<section class="festive-home"><div class="festive-copy"><div class="departure-tag">Próximo destino · 2027</div><h1>¿Ya tienes <em>lista</em> tu<br class="desktop-break"> maleta para el <span>2027?</span></h1><p>Llena tu maleta de <span class="hero-word" id="heroWord">buenos deseos</span> de las personas que quieres. Ábrela cuando llegue el Año Nuevo.</p></div><div class="hero-3d" aria-label="Una maleta lista para viajar al año nuevo"><div class="confetti-field" aria-hidden="true">${pieces}<i class="firework fw1">✳</i><i class="firework fw2">✷</i><i class="firework fw3">✧</i></div><div class="hero-halo"></div><div class="year-stamp" aria-hidden="true">2027</div>${suitcase(landingDraft,true)}<div class="hero-showcase-controls"><span class="hero-model-hint" id="heroModelLabel">Carry-on · Amarillo viaje</span><button class="hero-pause" id="heroPause" type="button" aria-pressed="false" aria-label="Pausar la animación de portada">Ⅱ Pausar</button></div></div><div class="festive-actions"><button class="primary" id="start" data-main-action="start">Preparar mi maleta <span aria-hidden="true">↗</span></button><button class="access-pill" data-main-action="access">¿Ya tienes maleta? <strong>Entra con tu código</strong></button><button class="text-btn demo-link" id="demo" data-main-action="demo">Ver una maleta de ejemplo</button></div></section><section class="steps-band festive-steps" aria-label="Cómo funciona"><h2>Así comienza tu viaje</h2><div class="step-item"><span class="step-icon">✦</span><div><strong>Hazla tuya</strong><span>Elige equipaje, color y stickers.</span></div></div><div class="step-item"><span class="step-icon">♡</span><div><strong>Comparte la ilusión</strong><span>Recibe recuerdos de tus amigos.</span></div></div><div class="step-item"><span class="step-icon">✉</span><div><strong>Ábrela en Año Nuevo</strong><span>El 1 de enero a medianoche.</span></div></div></section>`;mountVisuals();setupHomeMotion()}
+function home(){stopHomeMotion();const pieces=Array.from({length:30},(_,i)=>`<i class="confetti" style="--x:${(i*47+13)%96}%;--y:${(i*31+5)%100}%;--r:${i*57}deg;--c:${['#e5a647','#db6957','#54a89b','#46657a'][i%4]};--d:${i%6*.6}s"></i>`).join('');app.innerHTML=`<section class="festive-home"><div class="festive-copy"><div class="departure-tag">Próximo destino · 2027</div><h1>¿Ya tienes <em>lista</em> tu<br class="desktop-break"> maleta para el <span>2027?</span></h1><p>Llena tu maleta de <span class="hero-word" id="heroWord">buenos deseos</span> de las personas que quieres. Ábrela cuando llegue el Año Nuevo.</p></div><div class="hero-3d" aria-label="Una maleta lista para viajar al año nuevo"><div class="confetti-field" aria-hidden="true">${pieces}<i class="firework fw2">✷</i><i class="firework fw3">✧</i></div><div class="hero-halo"></div><div class="year-stamp" aria-hidden="true">2027</div>${suitcase(landingDraft,true)}<div class="hero-showcase-controls"><span class="hero-model-hint" id="heroModelLabel">Carry-on · Amarillo viaje</span></div></div><div class="festive-actions"><button class="primary" id="start" data-main-action="start">Preparar mi maleta <span aria-hidden="true">↗</span></button><button class="access-pill" data-main-action="access">¿Ya tienes maleta? <strong>Entra con tu código</strong></button><button class="text-btn demo-link" id="demo" data-main-action="demo">Ver una maleta de ejemplo</button></div></section><section class="steps-band festive-steps" aria-label="Cómo funciona"><h2>Así comienza tu viaje</h2><div class="step-item"><canvas class="step-sticker" data-step-art="personaliza" width="128" height="128" aria-hidden="true"></canvas><div><strong>Hazla tuya</strong><span>Elige equipaje, color y stickers.</span></div></div><div class="step-item"><canvas class="step-sticker" data-step-art="comparte" width="128" height="128" aria-hidden="true"></canvas><div><strong>Comparte la ilusión</strong><span>Recibe recuerdos de tus amigos.</span></div></div><div class="step-item"><canvas class="step-sticker" data-step-art="abre" width="128" height="128" aria-hidden="true"></canvas><div><strong>Ábrela en Año Nuevo</strong><span>El 1 de enero a medianoche.</span></div></div></section>`;mountVisuals();setupHomeMotion()}
 function getOrbit(){return document.querySelector('.interactive-orbit .travel-model')}
 function syncOrbit(){const el=getOrbit();if(el){el.style.setProperty('--ry',orbitY+'deg');el.style.setProperty('--rx',orbitX+'deg');if(!location.hash&&document.querySelector('[data-preview-model]')){el.style.setProperty('--case',landingDraft.color);for(const [key] of MODELS)el.classList.toggle('model-'+key,key===landingDraft.model)}}if(!location.hash&&document.querySelector('[data-preview-model]'))Maleta3D.patch({model:landingDraft.model,color:landingDraft.color});document.querySelectorAll('[data-preview-color]').forEach(b=>{const active=b.dataset.previewColor===landingDraft.color;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});document.querySelectorAll('[data-preview-model]').forEach(b=>{const active=b.dataset.previewModel===landingDraft.model;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});const label=document.getElementById('previewColorName');if(label)label.textContent=COLORS.find(c=>c[1]===landingDraft.color)?.[0]||'Petróleo'}
 function mountVisuals(){if(typeof document.createElement!=='function')return;Maleta3D.mount(app);Maleta3D.renderArt(document)}

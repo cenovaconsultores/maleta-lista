@@ -93,7 +93,42 @@ else if(type==='carta'){x.fillStyle=safe;x.fillRect(4,4,248,248);line(x,[[4,4],[
 else if(type==='boleto'){x.fillStyle=safe;x.fillRect(0,0,256,256);x.setLineDash([5,8]);line(x,[[0,54],[256,54]],'#9F8A6C',3);x.setLineDash([]);caption(x,'VIAJE 2027',128,102,25,ink);plane(x,128,154,.85,ink);for(let i=0;i<22;i++){x.fillStyle=ink;x.fillRect(22+i*9,211,2+(i%3),22)}}
 else {x.fillStyle=safe;x.fillRect(0,0,256,256);circle(x,128,30,12,'#ECE6D7');x.strokeStyle='#B98F67';x.lineWidth=4;x.strokeRect(13,13,230,230);caption(x,'DESTINO',128,107,23,ink);caption(x,'2027',128,166,50,ink)}
 }
-function renderArt(root){if(!root?.querySelectorAll)return;root.querySelectorAll('canvas[data-sticker-art]').forEach(c=>{if(!c.dataset.artReady){drawSticker(c,c.dataset.stickerArt);c.dataset.artReady='1'}});root.querySelectorAll('canvas[data-gift-art]').forEach(c=>{if(!c.dataset.artReady){drawGift(c,c.dataset.giftArt,c.dataset.giftColor);c.dataset.artReady='1'}})}
+// Welcome-step illustrations: original die-cut travel patches. Separate from the selectable sticker collection.
+function drawStepArt(canvas,kind){
+ canvas.width=256;canvas.height=256;const c=canvas.getContext('2d');if(!c)return;
+ const cream='#FFF3D8',ink='#36546A',gold='#F6C56E',coral='#DB776B',teal='#398A85';
+ const bg={personaliza:'#E6B45F',comparte:'#DB8C83',abre:'#75ADA3'}[kind];if(!bg)return;
+ c.clearRect(0,0,256,256);c.save();c.translate(128,128);
+ const shape=s=>{if(kind==='personaliza')round(c,-110*s,-110*s,220*s,220*s,23*s);else if(kind==='comparte'){c.beginPath();c.arc(0,0,113*s,0,Math.PI*2);c.closePath()}else path(c,[[0,-120*s],[109*s,-64*s],[109*s,61*s],[0,120*s],[-109*s,61*s],[-109*s,-64*s]])};
+ const rr=(x,y,w,h,r,fill)=>{round(c,x,y,w,h,r);c.fillStyle=fill;c.fill()};
+ shape(1);c.fillStyle='#FFF9EC';c.fill();c.strokeStyle='#CCB58B';c.lineWidth=2.5;c.stroke();
+ c.save();shape(.9);c.clip();c.fillStyle=bg;c.fillRect(-130,-130,260,260);
+ c.save();c.globalAlpha=.18;for(let i=0;i<12;i++){c.rotate(Math.PI/6);poly(c,[[0,-8],[-16,-153],[16,-153]],cream)}c.restore();
+ c.save();
+ if(kind==='personaliza'){
+   // Little travel case with contrasting trim, tag and stamped travel motifs.
+   rr(-26,-77,52,31,8,ink);rr(-17,-68,34,20,4,gold);
+   rr(-64,-52,128,145,15,ink);rr(-57,-47,107,132,12,gold);
+   rr(-46,-40,91,117,9,'#F2CD80');for(const x of [-28,4,36])line(c,[[x,-31],[x,64]],'#D6A24D',3);
+   rr(-46,82,22,10,5,ink);rr(28,82,22,10,5,ink);rr(30,-30,17,32,4,teal);
+   c.save();c.translate(-25,2);c.rotate(-.22);circle(c,0,0,20,cream);circle(c,0,0,15,teal);star(c,0,0,12,cream);c.restore();
+   c.save();c.translate(20,41);c.rotate(.22);rr(-18,-14,36,28,5,cream);miniHeart(c,0,0,12,coral);c.restore();
+   star(c,-82,-67,13,cream);star(c,80,51,10,cream);
+ }else if(kind==='comparte'){
+   // Two overlapping vintage postcards and a heart wax seal.
+   c.save();c.translate(-15,-15);c.rotate(-.23);rr(-65,-48,132,98,7,cream);rr(-55,-38,112,67,3,'#7EB1C2');circle(c,29,-21,13,gold);mountains(c,0,-2,teal,cream);c.restore();
+   c.save();c.translate(15,21);c.rotate(.19);rr(-67,-44,134,88,7,'#9E6459');rr(-66,-48,131,85,7,cream);line(c,[[-65,-46],[0,1],[65,-46]],'#B78068',3);line(c,[[-64,35],[-20,-7]],'#C69C83',2.5);line(c,[[64,35],[20,-7]],'#C69C83',2.5);circle(c,0,0,23,coral);miniHeart(c,0,-2,16,cream);c.restore();
+   star(c,-78,53,10,cream);star(c,66,-55,13,cream);
+ }else{
+   // An opened envelope with a New Year keepsake card and festival sparkles.
+   poly(c,[[-69,4],[0,-58],[69,4],[69,67],[-69,67]],'#315D63');
+   c.save();c.translate(0,-17);c.rotate(-.09);rr(-47,-56,94,108,7,cream);rr(-39,-48,78,27,4,coral);caption(c,'2027',0,-29,22,cream);star(c,0,12,22,gold);c.restore();
+   poly(c,[[-70,0],[0,38],[70,0],[70,69],[-70,69]],cream);poly(c,[[-70,69],[0,22],[70,69]],'#E7C9A0');line(c,[[-69,1],[0,37],[69,1]],'#BC9870',3);
+   star(c,-73,-52,13,cream);star(c,76,-42,14,gold);star(c,67,77,8,cream);
+ }
+ c.restore();c.restore();c.restore();
+}
+function renderArt(root){if(!root?.querySelectorAll)return;root.querySelectorAll('canvas[data-step-art]').forEach(c=>{if(!c.dataset.artReady){drawStepArt(c,c.dataset.stepArt);c.dataset.artReady='1'}});root.querySelectorAll('canvas[data-sticker-art]').forEach(c=>{if(!c.dataset.artReady){drawSticker(c,c.dataset.stickerArt);c.dataset.artReady='1'}});root.querySelectorAll('canvas[data-gift-art]').forEach(c=>{if(!c.dataset.artReady){drawGift(c,c.dataset.giftArt,c.dataset.giftColor);c.dataset.artReady='1'}})}
 const M={
  I:()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],
  mul:(a,b)=>{let out=new Array(16).fill(0);for(let col=0;col<4;col++)for(let row=0;row<4;row++)for(let k=0;k<4;k++)out[col*4+row]+=a[k*4+row]*b[col*4+k];return out},
