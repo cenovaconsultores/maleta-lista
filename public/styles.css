@@ -209,3 +209,13 @@ body{background:radial-gradient(ellipse at 50% 0%,#fffbed 0,#fdf7e9 50%,#f7edda 
 .immersive-stage .stage-top .stage-title{font-size:19px;line-height:1.2}
 @media(max-width:690px){.immersive-stage .stage-top>div:first-child{padding:5px 7px}.immersive-stage .stage-top .stage-title{font-size:17px}}
 .beta-challenge{position:fixed;inset:0;z-index:100000;background:#203b39b3;display:grid;place-items:center;padding:16px}.beta-challenge>.panel{maximum-width:380px;width:100%;display:grid;gap:14px}.beta-challenge>.panel>div{max-width:100%;overflow:auto}
+
+/* Beta 0.2 — clear editor hierarchy and comfortable touch targets. */
+.editor-controls .editor-section{display:grid;gap:13px;min-width:0;padding:0 0 17px;border-bottom:1px solid var(--line)}
+.editor-controls .editor-section h3{font-family:inherit;font-size:16px;font-weight:700;color:var(--teal);margin:0;line-height:1.3}
+.editor-controls .color-subtitle{font-size:13px;line-height:1.3;color:var(--muted);font-weight:600}
+.editor-colors .swatches{justify-items:center;align-items:center;gap:9px}
+.editor-colors .swatch{width:min(100%,36px);height:auto;aspect-ratio:1;min-width:0}
+.editor-colors .tag-swatches{max-width:none}
+.editor-details>div{min-width:0}
+@media(max-width:690px){.editor-controls .editor-section{gap:14px;padding-bottom:18px}.editor-colors .color-swatches{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.editor-colors .tag-swatches{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.editor-colors .swatch{width:40px;max-width:100%;height:auto;aspect-ratio:1}.editor-controls .equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.editor-controls .equipment-grid .choice{min-height:76px;font-size:13px}.editor-controls .equipment-grid .choice small{font-size:11px}}
