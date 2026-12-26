@@ -23,3 +23,6 @@ Prueba E2E final (requiere despliegue): crear maleta, copiar enlace público, ab
 
 ## Beta 0.7.3
 Interfaz ES/EN, regalos coherentes, exportación de recuerdos con fondo desenfocado a resolución completa, menú de compartir imagen y copiar enlace. La migración de nuevos tipos conserva las postales antiguas y no modifica las políticas RLS.
+
+### Pages public address (Beta 0.7.4)
+Create a Cloudflare Pages Git project named `maletalista`, repository `cenovaconsultores/maleta-lista`, production branch `main`, framework None, root `pages`, build command `node build.mjs`, output `dist`. The Pages Wrangler configuration binds `MALETA_API` to the existing `maleta-lista` Worker; no duplicate Supabase or Turnstile secrets are needed. Add `maletalista.pages.dev` to the existing Turnstile widget's allowed hostnames, retaining the old hostname. Disable preview builds; API access is restricted to the exact production hostname. Keep the original Worker and its old URL active for existing public and owner links. Verify the Pages site, /api/config, and a full create/send test before sharing the new domain.

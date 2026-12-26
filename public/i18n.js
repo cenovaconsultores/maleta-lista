@@ -10,3 +10,5 @@ function initLanguage(){document.documentElement.lang=LANG;const btn=document.ge
 Object.assign(TRANSLATIONS,{'Copiar enlace':'Copy link','Enlace público':'Public link','Enlace público copiado.':'Public link copied.','En WhatsApp pega el enlace si no aparece con la foto. En Instagram Stories, añade el sticker de enlace y pégalo.':'On WhatsApp, paste the link if it is missing from the photo. On Instagram Stories, add a link sticker and paste it.','Enlace copiado. Pégalo en WhatsApp si no aparece, o en el sticker de enlace de Instagram.':'Link copied. Paste it in WhatsApp if missing, or in an Instagram link sticker.','Imagen descargada.':'Image downloaded.'});
 
 Object.assign(TRANSLATIONS,{'detalle encontrado en tu maleta':'detail found in your suitcase','detalles encontrados en tu maleta':'details found in your suitcase','Tu maleta ya llegó a su destino, ¡Feliz 2027!':'Your suitcase has reached its destination. Happy 2027!','Maleta con destino al 2027':'Suitcase bound for 2027'});
+
+Object.assign(TRANSLATIONS,{'¿Te gusta Maleta Lista? Apóyame en futuros proyectos.':'Enjoying Maleta Lista? Support my future projects.'});
