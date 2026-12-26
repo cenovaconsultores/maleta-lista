@@ -367,6 +367,7 @@ body{background:radial-gradient(ellipse at 8% 29%,#d5f0faad 0,transparent 42%),r
 .gift-card .gift-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;font-size:32px;line-height:1}
 .gift-card>div{min-width:0;overflow-wrap:anywhere}
 
-/* Discreet support link at the very bottom. */
-footer .patreon-link{flex-basis:100%;text-align:center;margin-top:5px;padding:9px 0 2px;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+/* Final release footer: support first, copyright below. */
+footer{flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;padding-block:20px;}
+footer .patreon-link{display:inline-block;max-width:100%;padding:5px 0;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
 footer .patreon-link:hover{color:var(--coral);}
