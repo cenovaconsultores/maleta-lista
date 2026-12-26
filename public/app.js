@@ -226,9 +226,10 @@ function makeShareFile(data,code){
 function canShareFile(file){try{return !!(file&&navigator.share&&navigator.canShare?.({files:[file]}))}catch{return false}}
 async function shareCardFile(file,link,withLink=true){
  if(!canShareFile(file))return false;
- const files=[file],combined={files,text:tr('¿Qué me dejas para llevarme al 2027?')+' '+link,url:link};
+ const files=[file];
  let payload={files};
- if(withLink&&link){try{if(navigator.canShare(combined))payload=combined;else if(navigator.canShare({files,text:combined.text}))payload={files,text:combined.text};else payload={files}}catch{}}
+ // Native share targets may concatenate text and url, so supply the public link only once.
+ if(withLink&&link){try{const caption={files,text:tr('¿Qué me dejas para llevarme al 2027?')+'\n'+link};const urlOnly={files,url:link};if(navigator.canShare(caption))payload=caption;else if(navigator.canShare(urlOnly))payload=urlOnly}catch{}}
  try{await navigator.share(payload);return true}catch(e){if(e.name==='AbortError')return true;return false}
 }
 function downloadShareFile(file,data,code){
@@ -244,10 +245,10 @@ function showShare(m){
  if(expired(m)&&!m.isDemo)return toast(tr('La recepción ya cerró.'));
  const link=inviteLink(m);
  let data='',file=null;try{data=createShareCard(m).toDataURL('image/png');file=makeShareFile(data,m.code)}catch{}
- const invite=tr('¿Qué me dejas para llevarme al 2027?')+' '+link;
+ const invite=tr('¿Qué me dejas para llevarme al 2027?')+'\n'+link;
  showModal(`<h2 id="modalTitle">Comparte tu maleta</h2>${m.isDemo?'<p class="hint">Ejemplo local con recuerdos ficticios.</p>':''}${data?`<img class="share-image" src="${data}" alt="${tr('Tarjeta vertical personalizada para historias')}">`:''}<div class="share-card-actions"><button class="primary full" id="shareCard">Compartir imagen</button></div>${link?`<div class="invite-controls"><div class="invite-actions"><button class="outline full" id="copyInvite">Copiar enlace</button></div><p class="hint invite-hint" id="inviteHint">En WhatsApp pega el enlace si no aparece con la foto. En Instagram Stories, añade el sticker de enlace y pégalo.</p></div>`:''}<div class="info-banner share-privacy">Tu código privado nunca se comparte.</div>`);
  if(link)$('#copyInvite').onclick=async()=>{if(!await copyPublicLink(link)){const field=document.createElement('input');field.readOnly=true;field.className='field';field.value=link;field.setAttribute('aria-label',tr('Enlace público'));$('#inviteHint').before(field);field.select()}};
- $('#shareCard').onclick=async()=>{if(link){copyPublicLink(link,false).then(ok=>{const hint=$('#inviteHint');if(hint&&ok)hint.textContent=tr('Enlace copiado. Pégalo en WhatsApp si no aparece, o en el sticker de enlace de Instagram.')})}if(data&&await shareCardFile(file,link,!!link))return;if(data){downloadShareFile(file,data,m.code);toast(tr('Imagen descargada.'))}else if(link){if(navigator.share){try{await navigator.share({text:invite,url:link});return}catch(e){if(e.name==='AbortError')return}}await copyPublicLink(link)}else toast(tr('No se pudo preparar la imagen.'))};
+ $('#shareCard').onclick=async()=>{if(link){copyPublicLink(link,false).then(ok=>{const hint=$('#inviteHint');if(hint&&ok)hint.textContent=tr('Enlace copiado. Pégalo en WhatsApp si no aparece, o en el sticker de enlace de Instagram.')})}if(data&&await shareCardFile(file,link,!!link))return;if(data){downloadShareFile(file,data,m.code);toast(tr('Imagen descargada.'))}else if(link){if(navigator.share){try{await navigator.share({text:invite});return}catch(e){if(e.name==='AbortError')return}}await copyPublicLink(link)}else toast(tr('No se pudo preparar la imagen.'))};
 }
 let lastRouteHash=null,routeBusy=false,routeSerial=0;
 async function route(){const langButton=$('#language');if(langButton)langButton.hidden=!!location.hash;stopHomeMotion();disposeDock();orbitY=-24;orbitX=-7;dragState=null;const serial=++routeSerial;routeBusy=true;closeModal();let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}if(h!==lastRouteHash){lastRouteHash=h;window.scrollTo?.(0,0)}try{
