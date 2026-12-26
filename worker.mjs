@@ -5,6 +5,8 @@ const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-25
 const codeRE=/^[A-HJ-NP-Z2-9]{10}$/;
 const secretRE=/^[A-HJ-NP-Z2-9]{26}$/;
 const hex=/^#[0-9a-f]{6}$/i;
+const countryCode=value=>typeof value==='string'&&/^[A-Z]{2}$/.test(value)&&value!=='XX'?value:null;
+const visitorCountry=req=>countryCode(new URL(req.url).hostname==='maletalista.pages.dev'?req.headers.get('X-ML-Country')??req.cf?.country:req.cf?.country);
 const types=['postal','carta','boleto','etiqueta','recuerdo','frase','regalito'];
 const caps={adventure:5,classic:7,modern:10,elegant:6};
 const text=(s,max,required=true)=>{if(typeof s!=='string'||s.trim().length>max||(required&&!s.trim()))throw Error('bad_request');return s.trim()};
@@ -56,6 +58,7 @@ async function handle(req,env){
    if(['create','send'].includes(action)||(action==='owner'&&b.challenge))await captcha(req,env,b.token,action);
    if(action==='create'){
      const d=design(b.design),secret=code(26);
+     d.creator_country=visitorCountry(req);
      for(let i=0;i<3;i++){try{return json({...await rpc(env,{p_action:action,p_code:code(10),p_hash:await hash(secret),p_data:d}),privateCode:secret})}catch(e){if(e.message!=='collision')throw e}}
      throw Error('unavailable');
    }

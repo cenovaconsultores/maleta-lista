@@ -12,3 +12,5 @@ Object.assign(TRANSLATIONS,{'Copiar enlace':'Copy link','Enlace público':'Publi
 Object.assign(TRANSLATIONS,{'detalle encontrado en tu maleta':'detail found in your suitcase','detalles encontrados en tu maleta':'details found in your suitcase','Tu maleta ya llegó a su destino, ¡Feliz 2027!':'Your suitcase has reached its destination. Happy 2027!','Maleta con destino al 2027':'Suitcase bound for 2027'});
 
 Object.assign(TRANSLATIONS,{'¿Te gusta Maleta Lista? Apóyame en futuros proyectos.':'Enjoying Maleta Lista? Support my future projects.'});
+
+Object.assign(TRANSLATIONS,{'Registramos únicamente el país aproximado de tu conexión para estadísticas.':'We record only the approximate country of your connection for statistics.'});

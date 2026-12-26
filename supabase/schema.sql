@@ -4,6 +4,7 @@ create table public.ml_cases (
  secret_hash text not null check(secret_hash ~ '^[a-f0-9]{64}$'),
  design jsonb not null check(jsonb_typeof(design)='object' and octet_length(design::text)<14000),
  zone text not null,
+ creator_country text check(creator_country ~ '^[A-Z]{2}$' and creator_country <> 'XX'),
  unlock_at timestamptz not null,
  created_at timestamptz not null default clock_timestamp(),
  unpacked boolean not null default false
@@ -30,8 +31,9 @@ declare c public.ml_cases%rowtype; owner_ok boolean; is_open boolean; g jsonb; n
 begin
  if p_action='create' then
    if not exists(select 1 from pg_catalog.pg_timezone_names where name=p_data->>'zone') then raise exception 'invalid_zone'; end if;
-   insert into public.ml_cases(code,secret_hash,design,zone,unlock_at)
-   values(p_code,p_hash,p_data,p_data->>'zone',timestamp '2027-01-01 00:00:00' at time zone (p_data->>'zone')) returning * into c;
+   insert into public.ml_cases(code,secret_hash,design,zone,unlock_at,creator_country)
+   values(p_code,p_hash,p_data-'creator_country',p_data->>'zone',timestamp '2027-01-01 00:00:00' at time zone (p_data->>'zone'),
+   case when p_data->>'creator_country' ~ '^[A-Z]{2}$' and p_data->>'creator_country' <> 'XX' then p_data->>'creator_country' else null end) returning * into c;
  else
    select * into c from public.ml_cases where code=p_code for update;
    if not found then return jsonb_build_object('error','not_found'); end if;
@@ -42,7 +44,7 @@ begin
  if p_action in ('owner','edit','unpack','read') and not owner_ok then return jsonb_build_object('error','unauthorized'); end if;
  if p_action='create' and is_open then raise exception 'closed';
  elsif p_action='edit' then
-   update public.ml_cases set design=p_data||jsonb_build_object('zone',c.zone) where code=p_code returning * into c;
+   update public.ml_cases set design=(p_data-'creator_country')||jsonb_build_object('zone',c.zone) where code=p_code returning * into c;
  elsif p_action='send' then
    if is_open then return jsonb_build_object('error','closed'); end if;
    insert into public.ml_gifts(case_code,kind,color,sender,message)

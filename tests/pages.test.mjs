@@ -20,3 +20,12 @@ test('Patreon support is an external safe link with English translation',async()
   assert.match(html,/<footer>.*href="https:\/\/www\.patreon\.com\/cw\/AlexanderApps" target="_blank" rel="noopener noreferrer".*<\/footer>/s);
   assert.ok(lang.includes('Enjoying Maleta Lista? Support my future projects.'));
 });
+test('Pages overwrites client country with edge-only country',async()=>{
+  const request=new Request('https://maletalista.pages.dev/api/create',{method:'POST',headers:{Origin:'https://maletalista.pages.dev','X-ML-Country':'US','content-type':'application/json'},body:'{}'});
+  Object.defineProperty(request,'cf',{value:{country:'HN'}});
+  let seen;
+  await proxy.fetch(request,{MALETA_API:{fetch(req){seen=req;return new Response('ok')}}});
+  assert.equal(seen.headers.get('X-ML-Country'),'HN');
+  assert.equal(seen.headers.get('Origin'),'https://maletalista.pages.dev');
+  assert.equal(await seen.text(),'{}');
+});

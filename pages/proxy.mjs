@@ -9,6 +9,12 @@ export default {
         status:503, headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'}
       });
     }
+    if (url.pathname === '/api/create' && request.method === 'POST') {
+      // Overwrite any client-supplied value with Cloudflare edge metadata.
+      const headers = new Headers(request.headers);
+      headers.set('X-ML-Country', request.cf?.country || '');
+      return env.MALETA_API.fetch(new Request(request, {headers}));
+    }
     return env.MALETA_API.fetch(request);
   }
 };
